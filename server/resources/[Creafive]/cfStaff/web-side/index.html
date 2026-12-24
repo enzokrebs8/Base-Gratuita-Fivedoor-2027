@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cfStaff</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="back"></div>
+    <div class="compact-container">
+        <header class="top-navbar">
+            <div class="nav-left">
+                <div class="logo-section">
+                    <i class="fas fa-cube"></i>
+                    <div class="logo-text"><h1>STAFF SPAWNER</h1></div>
+                </div>
+                <nav class="nav-tabs">
+                    <div class="nav-tab active" onclick="switchTab('items')"><i class="fas fa-box"></i> Itens</div>
+                    <div class="nav-tab" onclick="switchTab('vehicles')"><i class="fas fa-car"></i> Veículos</div>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn close" onclick="closeUI()"><i class="fas fa-times"></i></button>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar..." oninput="handleSearch(this.value)">
+        </div>
+
+        <main class="main-content">
+            <div id="items-view" class="view-grid active"></div>
+            <div id="vehicles-view" class="view-grid"></div>
+        </main>
+    </div>
+
+    <div id="mini-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Spawnar</h3>
+            <div class="input-group">
+                <label>Passaporte (Deixe o seu se for pra você)</label>
+                <input type="number" id="modal-target" placeholder="ID do Jogador">
+            </div>
+            <div class="input-group" id="amount-group">
+                <label>Quantidade</label>
+                <input type="number" id="modal-amount" value="1" min="1">
+            </div>
+            <div class="modal-actions">
+                <button class="styled-btn secondary" onclick="closeModal()">Cancelar</button>
+                <button class="styled-btn primary" onclick="confirmSpawn()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

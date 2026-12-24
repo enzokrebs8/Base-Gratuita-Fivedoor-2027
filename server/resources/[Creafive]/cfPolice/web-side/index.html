@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDT Policial - Sistema de Gerenciamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="bg"></div>
+    <div class="container">
+            <div class="header-container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-badge">🛡️</div>
+                    <div class="logo-text">
+                        <h1>MDT Policial</h1>
+                        <p>Sistema de Gerenciamento Lite</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="user-badge">
+                        <span class="user-icon">👤</span>
+                        <div class="user-info">
+                            <p class="user-name">Sgt. Carlos Silva</p>
+                            <p class="user-details">#1547 - Sargento</p>
+                        </div>
+                    </div>
+                    <div class="datetime-info">
+                        <p class="datetime-label">Data/Hora</p>
+                        <p class="datetime-value">23/01/2026 - 15:47</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="fines">
+                    <span class="nav-icon">📄</span>
+                    Multas
+                </button>
+                <button class="nav-tab" data-tab="crimes">
+                    <span class="nav-icon">⚖️</span>
+                    Prisões
+                </button>
+            </nav>
+        </div>
+
+        <main class="main-content">
+            <div id="fines" class="page active">
+                <div class="page-header">
+                    <h2 class="page-title">Tabela de Multas</h2>
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar multa..." class="search-input">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Infração</th>
+                                <th>Descrição</th>
+                                <th class="text-right">Valor</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fines-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="crimes" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Tabela de Crimes e Prisões</h2>
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar crime..." class="search-input">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Crime</th>
+                                <th>Descrição</th>
+                                <th class="text-right">Multa</th>
+                                <th class="text-right">Pena</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crimes-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="punishment-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Aplicar Penalidade</h3>
+                    <button class="modal-close" onclick="closeModal()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>ID do Cidadão (Passaporte)</label>
+                        <input type="number" id="modal-target-id" placeholder="Ex: 15" autofocus>
+                    </div>
+                    <div class="input-group">
+                        <label>Infração Selecionada</label>
+                        <input type="text" id="modal-offense-name" disabled>
+                    </div>
+                    <div class="input-group">
+                        <label>Pena/Valor</label>
+                        <input type="text" id="modal-penalty-value" disabled>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button class="btn-primary" id="confirm-punishment">Confirmar Aplicação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

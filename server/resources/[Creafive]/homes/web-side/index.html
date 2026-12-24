@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>cfHomes</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <div class="overlay" style="display: none;"></div>
+
+    <div class="inventory-container" style="display: none;">
+        
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <div class="header-icon">
+                    <i class="fas fa-backpack"></i>
+                </div>
+                <div class="header-info">
+                    <h3>SUA MOCHILA</h3>
+                    <h2>INVENTÁRIO</h2>
+                </div>
+                <div class="header-weight">
+                    <span class="current-weight" id="invPeso">0</span>
+                    <span class="separator">/</span>
+                    <span class="max-weight" id="invMax">0</span>
+                </div>
+            </div>
+
+            <div class="inventory-grid invLeft">
+                </div>
+        </div>
+
+        <div class="panel panel-center">
+            <div class="action-buttons">
+                <div class="hotbar-label">TRANSFERÊNCIA</div>
+                <input type="number" class="amount amount-input" placeholder="QTD" min="1">
+                
+                <div style="margin-top: 20px; color: var(--text-muted); font-size: 11px; text-align: center; line-height: 1.5;">
+                    <i class="fas fa-house-user" style="color: var(--primary-color); font-size: 20px;"></i><br><br>
+                    <b>CASA</b><br>
+                    Arraste para mover<br>
+                    <b>SHIFT</b> para tudo
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <div class="header-icon trading-icon">
+                    <i class="fas fa-vault"></i>
+                </div>
+                <div class="header-info">
+                    <h3>ARMAZENAMENTO</h3>
+                    <h2>BAÚ DA CASA</h2>
+                </div>
+            </div>
+
+            <div class="inventory-grid invRight">
+                </div>
+
+            <div class="secondary-weight">
+                <div class="weight-bar-container">
+                    <div class="weight-bar">
+                        <div class="weight-fill" id="chestBar" style="width: 0%"></div>
+                    </div>
+                    <div class="weight-text">
+                        <span class="current" id="chestPeso">0.00</span> / <span class="max" id="chestMax">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="item-tooltip" style="display: none;"></div>
+    <script src="jquery.js"></script>
+</body>
+</html>

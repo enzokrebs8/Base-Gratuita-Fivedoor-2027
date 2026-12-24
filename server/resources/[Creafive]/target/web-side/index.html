@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+		<link href="style.css" rel="stylesheet" type="text/css"/>
+	</head>
+
+	<body>
+		<div class="target">
+			<div class="reticle">
+				<div class="reticle-ring"></div>
+				<div class="reticle-ring reticle-ring--outer"></div>
+				<div class="reticle-corners">
+					<span class="corner tl"></span>
+					<span class="corner tr"></span>
+					<span class="corner bl"></span>
+					<span class="corner br"></span>
+				</div>
+				<div class="reticle-icon">
+					<i class="fas fa-fingerprint target-icon"></i>
+				</div>
+				<div class="scan-bar"></div>
+			</div>
+			<div class="target-panel">
+				<div class="target-panel-header">
+					<span class="panel-header-label">IDENTIFICADO</span>
+					<span class="panel-header-dot"></span>
+				</div>
+				<div class="target-panel-divider"></div>
+				<div class="target-label"></div>
+				<div class="target-panel-footer">
+					<span class="panel-hint"><i class="fas fa-mouse"></i> Clique para interagir</span>
+					<span class="panel-hint-esc">ESC cancelar</span>
+				</div>
+			</div>
+
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

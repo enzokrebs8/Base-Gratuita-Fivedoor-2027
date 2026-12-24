@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cfHud - Circular</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/loading-bar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="back"></div>
+
+    <div class="logo">
+        <img src="logo.png" alt="">
+    </div>
+
+    <!-- HUD PRINCIPAL LADO A LADO -->
+    <div id="status-container">
+        <div class="status-grid">
+
+            <div class="status-hex" data-type="health">
+                <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="2.0"/>
+                </svg>
+                <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                    <circle id="health-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+                </svg>
+                <div class="hex-inner" data-type="health2">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+            </div>
+
+            <div class="status-hex" data-type="armor">
+                <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="2.0"/>
+                </svg>
+                <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                    <circle id="armor-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+                </svg>
+                <div class="hex-inner" data-type="armor2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+            </div>
+
+            <div class="status-hex" data-type="hunger">
+                <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="2.0"/>
+                </svg>
+                <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                    <circle id="hunger-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+                </svg>
+                <div class="hex-inner" data-type="hunger2">
+                    <i class="fa-solid fa-drumstick-bite"></i>
+                </div>
+            </div>
+
+            <div class="status-hex" data-type="thirst">
+                <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="2.0"/>
+                </svg>
+                <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                    <circle id="thirst-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+                </svg>
+                <div class="hex-inner" data-type="thirst2">
+                    <i class="fa-solid fa-glass-water"></i>
+                </div>
+            </div>
+
+            <div class="status-hex" data-type="stamina">
+                <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="2.0"/>
+                </svg>
+                <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                    <circle id="stamina-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+                </svg>
+                <div class="hex-inner" data-type="stamina2">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TOPO INFORMAÇÕES -->
+    <div id="top-info-container">
+        <div class="info-hex-item">
+            <span class="info-value" id="player-count">0</span>
+            <div class="info-hex">
+                <svg width="40" height="40" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" fill="#1c59ffbb"/>
+                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+
+        <div class="info-sep"></div>
+
+        <div class="info-hex-item">
+            <span class="info-value" id="radio-freq">OFF</span>
+            <div class="info-hex">
+                <svg width="40" height="40" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" fill="#1c59ffbb"/>
+                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+                <i class="fa-solid fa-walkie-talkie"></i>
+            </div>
+        </div>
+
+        <div class="info-sep"></div>
+
+        <div class="info-hex-item">
+            <span class="info-value" id="current-time">23:17</span>
+            <div class="info-hex">
+                <svg width="40" height="40" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" fill="#1c59ffbb"/>
+                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+                <i class="fa-solid fa-clock"></i>
+            </div>
+        </div>
+
+        <div class="info-sep"></div>
+
+        <div class="info-hex-item voice-status">
+            <div class="voice-group">
+                <span class="info-value" id="voice-range">Médio</span>
+                <div class="voice-bars">
+                    <div class="bar active"></div>
+                    <div class="bar active"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="info-hex">
+                <svg width="40" height="40" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" fill="#1c59ffbb"/>
+                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCALIZAÇÃO -->
+    <div class="info-item location">
+        <div class="info-hex">
+            <svg width="40" height="40" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="23" fill="#1c59ffbb"/>
+                <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <span id="location-name">Vinewood Hills</span>
+    </div>
+
+    <!-- VELOCÍMETRO -->
+    <div id="speedometer-container">
+        <div class="gear-indicator">
+            <span>1</span>
+            <span class="current-gear">4</span>
+            <span>5</span>
+        </div>
+
+        <div class="speed-main">
+            <div class="rpm-bars left">
+                <div class="bar active"></div><div class="bar active"></div><div class="bar active"></div>
+                <div class="bar active"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+
+            <div class="speed-display">
+                <span id="speed-num">152</span>
+                <span class="speed-unit">KM/H</span>
+            </div>
+
+            <div class="rpm-bars right">
+                <div class="bar active"></div><div class="bar active"></div><div class="bar active"></div>
+                <div class="bar active"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+        </div>
+
+        <div class="vehicle-status-bar">
+            <div class="v-icon active"><i class="fa-solid fa-wrench"></i></div>
+            <div class="v-icon"><i class="fa-solid fa-user-slash"></i></div>
+            <div class="v-icon"><i class="fa-solid fa-oil-can"></i></div>
+            <div class="v-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="v-icon lock-btn active"><i class="fa-solid fa-lock"></i></div>
+            <div class="v-icon fuel-btn">
+                <i class="fa-solid fa-gas-pump" id="fuel-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="notifications-wrapper"></div>
+    <div id="item-notifications"></div>
+
+    <!-- ARMAS -->
+    <div id="weapon-container">
+        <div class="weapon-info">
+            <div class="weapon-row">
+                <div class="weapon-image">
+                    <img id="weapon-img" src="" alt="">
+                </div>
+                <span id="weapon-name">MTAR-21</span>
+            </div>
+            
+            <div class="ammo-row">
+                <div class="ammo-count">
+                    <span id="current-ammo">5</span><span class="ammo-separator">/</span><span id="total-ammo">250</span>
+                </div>
+                <div class="ammo-bullets">
+                    <div class="bullet active"></div>
+                    <div class="bullet active"></div>
+                    <div class="bullet active"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-wrapper">
+        <div class="status-hex progress-hex">
+            <svg class="hex-svg-border hex-track" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="22" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <svg class="hex-svg-border hex-fill-svg" viewBox="0 0 50 50" fill="none">
+                <circle id="progress-hex-fill" class="hex-fill-path" cx="25" cy="25" r="22" stroke="#1c58ff" stroke-width="3.0" stroke-linecap="round"/>
+            </svg>
+            <div class="hex-inner" style="background: rgb(255,255,255,0.1);">
+                <span id="progress-timer">0.0s</span>
+            </div>
+        </div>
+        <span id="progress-text">REALIZANDO AÇÃO...</span>
+    </div>
+
+</body>
+</html>

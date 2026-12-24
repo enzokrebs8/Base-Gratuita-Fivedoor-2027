@@ -1,0 +1,103 @@
+{
+    "token": "MN295-YJCE4-K6F7S-M5PBE",
+    "client": {
+        "instagramLogo": "http://localhost/apps/instagram_hand.png",
+        "bankLogo": "http://localhost/apps/fleeca_hand4.png",
+        "tinderLogo": "http://localhost/apps/tinderlogo.png",
+        "tinderFlame": "http://localhost/apps/flame.png",
+        "twitterLogo": "http://localhost/apps/threa.png",
+        "apps": {
+            "calculator": "http://localhost/apps/calculator.png",
+            "notes": "http://localhost/apps/notes.png",
+            "settings": "http://localhost/apps/settings.webp",
+            "contacts": "http://localhost/apps/phone.webp",
+            "sms": "http://localhost/apps/sms.webp",
+            "gallery": "http://localhost/apps/photos.webp",
+            "phone": "http://localhost/apps/phone.webp",
+            "facetime": "https://rotbots.netlify.app/projects/smartphone/imagens/facetime.webp",
+            "instagram": { "name": "Instagram", "icon": "http://localhost/apps/instagram.png" },
+            "minesweeper": { "name": "Campo Minado", "icon": "http://localhost/apps/minado.png" },
+            "truco": "http://localhost/apps/truco.png",
+            "yellowpages": { "name": "Notas", "icon": "http://localhost/apps/yellowpages.png" },
+            "tinder": { "name": "Tinder", "icon": "http://localhost/apps/tinder.png" },
+            "olx": { "name": "olx", "icon": "http://localhost/apps/olx.png" },
+            "whatsapp": { "name": "zap", "icon": "http://localhost/apps/whatsapp.png" },
+            "tor": { "name": "Deep Web", "icon": "http://localhost/apps/tor.png"},
+            "bank": { "name": "bank", "icon": "http://localhost/apps/SANTABANK.png"},
+            "paypal": { "name": "Paypal", "icon": "http://localhost/apps/orlandapay.png"},
+            "twitter": { "name": "Threads", "icon": "http://localhost/apps/threads.png"},
+            "iFood": "http://localhost/apps/ifood.png",
+            "Uber": "http://localhost/apps/uber23.webp",
+            "weazel": { "name": "News", "icon": "http://localhost/apps/weazel.png" },
+            "casino": { "name": "blaze", "icon": "http://localhost/apps/unknown2.png" },
+            "spotify": {"name": "Spotify","icon": "http://localhost/apps/spotify.webp"}       
+          },
+        "bankType": "fleeca",
+        "uploadServer": "http://localhost/jester/index.php",
+        "allowUnsafeURL": true,
+        "videoServer": "ws://localhost:8080/",
+        "case": "iphone14pro",
+        "isAndroid": false,
+        "useGameClock": false,
+        "phone_template": "XXX-XXX",
+        "backgroundURL": "http://localhost/apps/back2.png",
+        "db_driver": "oxmysql",
+        "ringSound": "http://localhost/apps/ring.ogg",
+        "notificationSound": "http://localhost/apps/notification.ogg"
+    },
+    "exclusive": {
+        "weazel": {
+            "tags": [
+                "Noticias", "Topics"
+            ],
+            "permission": "Admin"
+        },
+        "casino": {
+            "maxBet": 10000
+        }
+    },
+    "call_mode": "pma-voice",
+    "webhookURL": "https://discord.com/api/webhooks/1427721352453951681/xN2LfpIZtj4hVrK_swFITJ5J77GbVVJnk88C7n9tCLoIV9lTjScwRUd1NUQSvEX2nxkW",
+    "instagram_verify": [
+        "Admin",
+        "perm.verificado"
+    ],
+    "weazel_tags": "Admin",
+    "instagram_accounts": {
+        "*": 1,
+        "Admin": 2
+    },
+    "moderator": "Admin",
+    "item": "cellphone",
+    "tor_blocked": [
+        "perm.policia"
+    ],
+    "services": [
+        {
+            "name": "Prefeitura",
+            "number": "4002 8922",
+            "permission": "Admin",
+            "dev": false
+        },
+        {
+            "name": "Policia",
+            "number": "190",
+            "permission": "perm.policia",
+            "dev": false
+        },
+        {
+            "name": "Paramédico e bombeiros",
+            "number": "192",
+            "permission": "perm.unizk",
+            "dev": false
+        },
+        {
+            "name": "Mecânico",
+            "number": "0800 042",
+            "permission": "mecanico.permissao",
+            "dev": false
+        }
+    ],
+    "base": "vrpex",
+    "channel": "stable"
+}

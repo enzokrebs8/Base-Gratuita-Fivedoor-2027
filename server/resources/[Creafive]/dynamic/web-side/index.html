@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>cfDynamic</title>
+		<script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+		<script src="index.js" type="text/javascript"></script>
+		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<div class="ambient-glow"></div>
+		<div class="back"></div>
+
+		<div class="menu-wrapper" id="menuWrapper">
+			<div class="panel primary-panel" id="primaryPanel">
+				<div class="panel-header">
+					<div class="header-icon"><i class="fas fa-user-circle"></i></div>
+					<div class="header-info">
+						<span class="header-title">MENU DO JOGADOR</span>
+						<span class="header-sub">Selecione uma ação</span>
+					</div>
+					<button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-content" id="primaryContent">
+				</div>
+				<div class="panel-footer">
+					<span class="footer-hint"><i class="fas fa-keyboard"></i> ESC para fechar</span>
+					<span class="footer-version">v2.0</span>
+				</div>
+			</div>
+
+			<div class="panel secondary-panel hidden" id="secondaryPanel">
+				<div class="panel-header">
+					<button class="back-btn" id="backBtn">
+						<i class="fas fa-arrow-left"></i>
+					</button>
+					<div class="header-info">
+						<span class="header-title" id="secondaryTitle">SUBMENU</span>
+						<span class="header-sub" id="secondarySubtitle">Opções disponíveis</span>
+					</div>
+					<button class="close-btn secondary-close" id="secondaryCloseBtn"><i class="fas fa-times"></i></button>
+				</div>
+				<div class="panel-divider"></div>
+				<div class="panel-content" id="secondaryContent">
+				</div>
+				<div class="panel-footer">
+					<span class="footer-hint"><i class="fas fa-arrow-left"></i> Voltar ao menu</span>
+				</div>
+			</div>
+
+		</div>
+	</body>
+</html>

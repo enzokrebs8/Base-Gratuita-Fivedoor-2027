@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cfInventory</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay" style="display: none;"></div>
+    
+    <div class="inventory-container" style="display: none;">
+        
+        <div class="top-branding">
+            <h1 class="brand-title">Mochila</h1>
+            <p class="brand-desc">Selecione, gerencie e utilize seus itens com facilidade.<br>Mantenha sua mochila organizada.</p>
+        </div>
+
+        <div class="top-right-actions">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" placeholder="Buscar...">
+            </div>
+            <div class="close-btn-wrap" id="close-inv">
+                <div class="close-text">
+                    <span>FECHAR</span>
+                    <span>MOCHILA</span>
+                </div>
+                <div class="close-icon"><i class="fas fa-times"></i></div>
+            </div>
+        </div>
+
+        <div class="inventory-layout">
+            
+            <div class="inv-panel">
+                <div class="panel-header">
+                    <span class="title-text">MOCHILA</span>
+                    <div class="blue-dashes">
+                        <div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div>
+                        <div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div>
+                    </div>
+                    <div class="weight-info">
+                        <i class="fas fa-weight-hanging"></i>
+                        <span class="current-weight">0</span> / <span class="max-weight">0</span> <span class="w-unit">kg</span>
+                    </div>
+                    <div class="weight-fill" style="display:none;"></div>
+                </div>
+
+                <div class="grids-wrapper">
+                    <div class="hotbar-col">
+                        <div class="hotbar-items"></div>
+                    </div>
+                    <div class="inventory-grid main-inventory"></div>
+                </div>
+            </div>
+
+            <div class="actions-col">
+                <input type="number" class="amount-input" placeholder="0" min="1" max="999999">
+                <button class="action-btn use-btn">Usar</button>
+                <button class="action-btn send-btn">Enviar</button>
+                <button class="action-btn drop-btn">Dropar</button>
+            </div>
+
+            <div class="inv-panel">
+                <div class="panel-header">
+                    <span class="title-text" id="right-title">GROUND</span>
+                    <div class="blue-dashes">
+                        <div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div>
+                        <div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div>
+                    </div>
+                    <div class="weight-info secondary-weight">
+                        <i class="fas fa-weight-hanging"></i>
+                        <span class="sec-weight-nums"><span class="current">0</span> / <span class="max">0</span> <span class="w-unit">kg</span></span>
+                    </div>
+                    <div class="sec-weight-fill" style="display:none;"></div>
+                </div>
+
+                <div class="inventory-grid secondary-inventory"></div>
+            </div>
+
+        </div>
+
+        <div class="equipment-section">
+            <div class="equip-info">
+                <i class="fas fa-info-circle"></i> Gerencie suas roupas e equipamentos rapidamente.
+            </div>
+            <div class="equipment-row">
+                <div class="equipment-item" data-slot="hat" data-category="equipment" title="Chapéu"><i class="fas fa-hat-cowboy"></i></div>
+                <div class="equipment-item" data-slot="mask" data-category="equipment" title="Máscara"><i class="fas fa-mask"></i></div>
+                <div class="equipment-item" data-slot="shirt" data-category="equipment" title="Camisa"><i class="fas fa-shirt"></i></div>
+                <div class="equipment-item" data-slot="vest" data-category="equipment" title="Colete"><i class="fas fa-vest"></i></div>
+                <div class="equipment-item" data-slot="accessory" data-category="equipment" title="Acessório"><i class="fas fa-glasses"></i></div>
+                <div class="equipment-item" data-slot="pants" data-category="equipment" title="Calça"><i class="fas fa-person"></i></div>
+                <div class="equipment-item" data-slot="shoes" data-category="equipment" title="Sapatos"><i class="fas fa-shoe-prints"></i></div>
+                <div class="equipment-item active" data-slot="bag" data-category="equipment" title="Mochila"><i class="fas fa-suitcase"></i></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="item-tooltip" style="display: none;">
+        <div class="tt-body">
+            <div class="tt-text">
+                <div class="tooltip-name">Nome do Item</div>
+                <div class="tt-weight-line">
+                    <span class="tt-weight-val">0kg</span>
+                </div>
+            </div>
+        </div>
+        <div class="tt-desc-block">
+            <p class="tooltip-description">Descrição do item</p>
+        </div>
+        <div class="tooltip-stats">
+            <div class="stat-row"><span class="stat-label">Tipo</span><span class="stat-value type-val">Comum</span></div>
+            <div class="stat-row"><span class="stat-label">Max</span><span class="stat-value max-val">S/L</span></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cfGarages - Dark Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg"></div>
+
+    <div class="container">
+        <header class="garage-header">
+            <div class="user-info">
+                <div class="avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <div class="greeting">
+                    <span>Bem-vindo</span>
+                    <strong>Sua Garagem</strong>
+                </div>
+            </div>
+            
+            <button class="btn-close" id="closeMenuBtn">
+                SAIR DA GARAGEM <kbd>ESC</kbd>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </button>
+        </header>
+
+        <main class="showcase-container">
+            <div class="left-panel">
+                <h2 id="modalVehicleName" class="vehicle-title">SELECIONE UM VEÍCULO</h2>
+                <p id="modalVehiclePlate" class="vehicle-plate">Placa: -</p>
+                <div class="vehicle-desc">
+                    <p>Último Uso: <span id="modalLastUsed" class="highlight-text">-</span></p>
+                    <p>Status: <span id="modalLocation" class="highlight-text">-</span></p>
+                </div>
+            </div>
+
+            <div class="center-panel">
+                <img id="mainVehicleImage" src="" alt="" onerror="this.style.display='none'">
+            </div>
+
+            <div class="right-panel">
+                <div class="specs-header">ESPECIFICAÇÕES</div>
+                
+                <div class="spec-list">
+                    <div class="spec-item">
+                        <span>Lataria</span>
+                        <div class="progress-bar"><div class="progress-fill" id="modalBodyBar"></div></div>
+                        <span id="modalBodyHealth" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Motor</span>
+                        <div class="progress-bar"><div class="progress-fill" id="modalEngineBar"></div></div>
+                        <span id="modalEngineHealth" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Combustível</span>
+                        <div class="progress-bar"><div class="progress-fill" id="modalFuelBar"></div></div>
+                        <span id="modalFuelHealth" class="spec-value">-</span>
+                    </div>
+
+                    <div class="specs-divider"></div>
+                    <div class="specs-header">TUNAGEM</div>
+                    
+                    <div class="spec-item">
+                        <span>Motor</span>
+                        <div class="tuning-bars" id="modalEngineBars"></div>
+                        <span id="modalEngineLevel" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Transmissão</span>
+                        <div class="tuning-bars" id="modalTransmissionBars"></div>
+                        <span id="modalTransmissionLevel" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Freios</span>
+                        <div class="tuning-bars" id="modalBrakesBars"></div>
+                        <span id="modalBrakesLevel" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Turbo</span>
+                        <span id="modalTurbo" class="turbo-badge">-</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-action" id="modalActionBtn">SELECIONAR</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-panel">
+            <div class="filter-nav">
+                <div class="nav-links">
+                    <button class="nav-btn active" id="parkOutBtn">NA GARAGEM</button>
+                    <button class="nav-btn" id="parkInBtn">FORA DA GARAGEM</button>
+                    <button class="nav-btn" id="favoritesBtn">FAVORITOS</button>
+                </div>
+                <div class="search-container">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="BUSCAR...">
+                </div>
+            </div>
+            
+            <div class="vehicles-grid carousel" id="vehiclesGrid">
+            </div>
+        </footer>
+
+        <div class="modal-overlay" id="parkModal">
+            <div class="modal-content modal-park">
+                <h3 class="park-title">Guardar Veículo</h3>
+                <p class="park-text">Deseja guardar o <span class="park-vehicle" id="parkVehicleName">-</span>?</p>
+                <div class="park-info">
+                    <div class="park-info-row"><span>Placa:</span> <span class="park-info-value" id="parkPlate">-</span></div>
+                    <div class="park-info-row"><span>Local:</span> <span class="park-info-value" id="parkLocation">-</span></div>
+                    <div class="park-info-row"><span>Vagas:</span> <span class="park-info-value park-slots" id="parkSlots">-</span></div>
+                </div>
+                <div class="park-actions">
+                    <button class="btn btn-secondary" id="cancelParkBtn">Cancelar</button>
+                    <button class="btn btn-primary" id="confirmParkBtn">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

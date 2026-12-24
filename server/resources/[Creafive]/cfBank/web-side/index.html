@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEECA Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg"></div>
+    <div class="bank-container" id="bankContainer">
+        <header class="bank-header">
+            <div class="bank-logo">
+                <span class="logo-fl">FL</span><span class="logo-eeca">EECA</span>
+            </div>
+            <div class="header-info">
+                <p class="header-subtitle">Bem-vindo ao nosso Banco</p>
+                <p class="header-title">Escolha as transações bancárias disponíveis</p>
+            </div>
+            <button class="exit-btn" id="exitBtn">Sair <span class="exit-icon">×</span></button>
+        </header>
+
+        <div class="main-grid">
+            <div class="left-column">
+                <div class="credit-card">
+                    <div class="card-chip"></div>
+                    <div class="card-number" id="cardNumber">1896 2228 1337 2107</div>
+                    <div class="card-footer">
+                        <div class="card-holder">
+                            <span class="card-label">Conta</span>
+                            <span class="card-name" id="cardHolder">Nick Gross</span>
+                        </div>
+                        <div class="card-valid">
+                            <span class="card-label">Válido até</span>
+                            <span class="card-date" id="cardDate">16.01.2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="balance-display">
+                    <div class="balance-label">Seu Saldo Bancário</div>
+                    <div class="balance-amount" id="balanceAmount">$ 450 000 000</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn deposit-btn" id="depositBtn">
+                        <i class="bi bi-upload"></i>
+                        <span>Depositar dinheiro</span>
+                        <small>Adicione fundos à sua conta</small>
+                    </button>
+                    <button class="action-btn withdraw-btn" id="withdrawBtn">
+                        <i class="bi bi-download"></i>
+                        <span>Sacar dinheiro</span>
+                        <small>Retire dinheiro da sua conta</small>
+                    </button>
+                    <button class="action-btn transfer-btn" id="transferBtn">
+                        <i class="bi bi-arrow-left-right"></i>
+                        <span>Transferir dinheiro</span>
+                        <small>Envie valores para outra pessoa</small>
+                    </button>
+                    <button class="action-btn settings-btn" id="settingsBtn">
+                        <i class="bi bi-shield-lock"></i>
+                        <span>Mudar código PIN</span>
+                        <small>Altere a senha de segurança</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <span class="stats-title">Estatísticas bancárias dos últimos 7 dias</span>
+                    </div>
+                    <canvas id="statsChart"></canvas>
+                </div>
+
+                <div class="history-card">
+                    <div class="history-header">
+                        <span class="history-title">Histórico de transações</span>
+                    </div>
+                    <div class="transactions-list" id="transactionsList">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="atm-container" id="atmContainer">
+        <button class="atm-close" id="atmClose">×</button>
+        <div class="atm-logo">
+            <span class="logo-fl">FL</span><span class="logo-eeca">EECA</span>
+        </div>
+        <div class="atm-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <div class="atm-text" id="atmText">Digite o código PIN da sua conta</div>
+        <div class="atm-keypad">
+            <button class="key">1</button>
+            <button class="key">2</button>
+            <button class="key">3</button>
+            <button class="key">4</button>
+            <button class="key">5</button>
+            <button class="key">6</button>
+            <button class="key">7</button>
+            <button class="key">8</button>
+            <button class="key">9</button>
+            <button class="key clear-key">C</button>
+            <button class="key">0</button>
+            <button class="key ok-key">OK</button>
+        </div>
+    </div>
+
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="depositModal">×</button>
+            <h2 class="modal-title">Depositar dinheiro</h2>
+            <input type="number" id="depositInput" class="modal-input" placeholder="Quantidade">
+            <button class="modal-btn" id="depositConfirm" disabled>
+                <i class="bi bi-upload"></i> Confirmar Depósito
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="withdrawModal">×</button>
+            <h2 class="modal-title">Retirar dinheiro</h2>
+            <input type="number" id="withdrawInput" class="modal-input" placeholder="Quantidade">
+            <button class="modal-btn" id="withdrawConfirm" disabled>
+                <i class="bi bi-download"></i> Confirmar Saque
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="transferModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="transferModal">×</button>
+            <h2 class="modal-title">Transferir dinheiro</h2>
+            <input type="number" id="transferAmount" class="modal-input" placeholder="Quantidade">
+            <input type="text" id="transferIban" class="modal-input" placeholder="Passaporte/IBAN" style="text-transform: uppercase;">
+            <button class="modal-btn" id="transferConfirm" disabled>
+                <i class="bi bi-arrow-left-right"></i> Confirmar Transferência
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="settingsModal">×</button>
+            <h2 class="modal-title">Configurações de Segurança</h2>
+            <div class="settings-info">
+                <p>O PIN tem um custo de mudança de <span id="pinCost">500</span>$</p>
+                <p>O número máximo de caracteres é <span id="pinMaxChar">4</span></p>
+                <p>Apenas números são permitidos</p>
+            </div>
+            <input type="password" maxlength="4" id="newPinInput" class="modal-input" placeholder="Novo PIN">
+            <button class="modal-btn" id="pinConfirm" disabled>
+                <i class="bi bi-key"></i> Mudar PIN
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="finesModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="finesModal">×</button>
+            <h2 class="modal-title">Pagar Multas</h2>
+            <input type="number" id="finesInput" class="modal-input" placeholder="Quantidade">
+            <button class="modal-btn" id="finesConfirm" disabled>
+                <i class="bi bi-cash-coin"></i> Pagar Agora
+            </button>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

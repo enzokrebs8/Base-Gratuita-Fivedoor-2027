@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cfDealership</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg"></div>
+
+    <div class="container">
+        <header class="dealership-header">
+            <div class="user-info">
+                <div class="avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <div class="greeting">
+                    <span>Bem-vindo</span>
+                    <strong>Sua Concessionária</strong>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <div class="player-balance">
+                    <svg class="balance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <div>
+                        <p class="balance-label">SEU SALDO</p>
+                        <p class="balance-value" id="playerBalance">R$ 0</p>
+                    </div>
+                </div>
+
+                <button class="btn-close" id="closeMenuBtn">
+                    SAIR DO MENU <kbd>ESC</kbd>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="showcase-container">
+            <div class="left-panel">
+                <h2 id="modalVehicleName" class="vehicle-title">SELECIONE UM VEÍCULO</h2>
+                <p id="modalVehicleCategory" class="vehicle-plate">Categoria: -</p>
+                <div class="vehicle-desc">
+                    <p class="price-value" id="modalPrice">R$ 0</p>
+                </div>
+            </div>
+
+            <div class="center-panel">
+                <img id="modalVehicleImage" src="" alt="">
+            </div>
+
+            <div class="right-panel">
+                <div class="specs-header">ESPECIFICAÇÕES</div>
+                
+                <div class="spec-list">
+                    <div class="spec-item">
+                        <span>Velocidade Máxima</span>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div></div>
+                        <span id="modalMaxSpeed" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Aceleração</span>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 70%"></div></div>
+                        <span id="modalAcceleration" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Frenagem</span>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                        <span id="modalBraking" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Manuseio</span>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+                        <span id="modalHandling" class="spec-value">-</span>
+                    </div>
+
+                    <div class="specs-divider"></div>
+                    <div class="specs-header">DETALHES EXTRA</div>
+                    
+                    <div class="spec-item">
+                        <span>Tanque</span>
+                        <span id="modalFuelTank" class="spec-value">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>Portas</span>
+                        <span id="modalDoors" class="spec-value">-</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="testDriveBtn" style="margin-bottom: 0.5rem;">TEST DRIVE</button>
+                    <button class="btn btn-action" id="buyBtn">COMPRAR VEÍCULO</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-panel">
+            <div class="filter-nav">
+                <div class="nav-links">
+                    <button class="nav-btn active category-btn" data-category="requestCarros">CARROS</button>
+                    <button class="nav-btn category-btn" data-category="requestMotos">MOTOS</button>
+                    <button class="nav-btn category-btn" data-category="requestAluguel">VIPS / ALUGUEL</button>
+                    <button class="nav-btn category-btn" data-category="requestServicos">SERVIÇOS</button>
+                </div>
+                <div class="search-container">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="BUSCAR...">
+                </div>
+            </div>
+            
+            <div class="vehicles-grid carousel" id="vehiclesGrid">
+            </div>
+        </footer>
+
+        <div class="modal-overlay" id="buyModal">
+            <div class="modal-content modal-park">
+                <h3 class="park-title">Confirmar Compra</h3>
+                <p class="park-text">Deseja comprar o <span class="park-vehicle" id="buyVehicleName">-</span>?</p>
+                <div class="park-info">
+                    <div class="park-info-row"><span>Preço:</span> <span class="park-info-value" id="buyPrice">-</span></div>
+                    <div class="park-info-row"><span>Seu Saldo:</span> <span class="park-info-value" id="buyCurrentBalance">-</span></div>
+                    <div class="park-info-row"><span>Saldo Após:</span> <span class="park-info-value park-slots" id="buyRemainingBalance">-</span></div>
+                </div>
+                <div class="confirm-warning" id="buyWarning" style="display: none;">
+                    <p style="color: #f87171; font-weight: bold; text-align: center;">Saldo insuficiente para realizar a compra!</p>
+                </div>
+                <div class="park-actions">
+                    <button class="btn btn-secondary" id="cancelBuyBtn">Cancelar</button>
+                    <button class="btn btn-primary" id="confirmBuyBtn">Confirmar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="testDriveModal">
+            <div class="modal-content modal-park">
+                <h3 class="park-title">Test Drive</h3>
+                <p class="park-text">Iniciar test drive do <span class="park-vehicle" id="testDriveVehicleName">-</span>?</p>
+                <div class="park-info">
+                    <div class="park-info-row"><span>Duração:</span> <span class="park-info-value">3 minutos</span></div>
+                    <div class="park-info-row"><span>Área:</span> <span class="park-info-value">Dentro da concessionária</span></div>
+                </div>
+                <div class="park-actions">
+                    <button class="btn btn-secondary" id="cancelTestDriveBtn">Cancelar</button>
+                    <button class="btn btn-primary" id="confirmTestDriveBtn">Iniciar Test Drive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="jquery.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
