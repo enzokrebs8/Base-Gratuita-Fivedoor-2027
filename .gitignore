@@ -1,0 +1,4 @@
+server/cache/
+artifacts/crashes/
+*.log
+*.patch
